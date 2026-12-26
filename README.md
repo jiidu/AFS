@@ -3,6 +3,8 @@ https://jiidu.github.io/jptime/
 
 *Suomeksi · [In English](README.en.md)*
 
+Tekijä: JP Hakoluoto. Lisää tekemiäni: [Jiidu Games](https://jiidu.github.io/games/).
+
 ## Miksi JPTime?
 
 Koska kellojen siirtely on turhaa.
