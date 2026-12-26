@@ -2,6 +2,8 @@
 
 *[Suomeksi](README.md) · In English*
 
+Made by JP Hakoluoto. More by me: [Jiidu Games](https://jiidu.github.io/games/).
+
 ## Why JPTime?
 
 Because changing the clocks is pointless.
