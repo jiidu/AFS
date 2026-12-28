@@ -2,7 +2,7 @@
 
 *[Suomeksi](README.md) · In English*
 
-Made by JP Hakoluoto. More by me: [Jiidu Games](https://jiidu.github.io/games/).
+Made by [JP Hakoluoto](https://github.com/jiidu).
 
 ## Why JPTime?
 

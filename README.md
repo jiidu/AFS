@@ -3,7 +3,7 @@ https://jiidu.github.io/jptime/
 
 *Suomeksi · [In English](README.en.md)*
 
-Tekijä: JP Hakoluoto.
+Tekijä: [JP Hakoluoto](https://github.com/jiidu).
 
 ## Miksi JPTime?
 
