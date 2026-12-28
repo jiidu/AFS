@@ -1,7 +1,7 @@
 /*!
- * JPTime 1.1.0 – ikuinen Suomen kesäaika (UTC+3, ei kellojen siirtelyä).
- * Käyttö: <script src="https://<käyttäjä>.github.io/jptime/jptime.js"></script>
- * Tarjoaa globaalin JPTime-olion ja <jp-time>-elementin.
+ * AFS 2.0.0: Always Finnish Summertime (UTC+3, the clocks never change).
+ * Usage: <script src="https://jiidu.github.io/AFS/afs.js"></script>
+ * Provides the global AFS object and the <afs-time> element.
  */
 (function (root) {
   "use strict";
@@ -29,12 +29,12 @@
     if (d instanceof Date) return d.getTime();
     if (typeof d === "number") return d;
     var t = new Date(d).getTime();
-    if (isNaN(t)) throw new TypeError("JPTime: tuntematon aika: " + d);
+    if (isNaN(t)) throw new TypeError("AFS: unknown time: " + d);
     return t;
   }
 
-  // EU-sääntö: kesäaika alkaa maaliskuun viimeisenä sunnuntaina 01.00 UTC
-  // ja päättyy lokakuun viimeisenä sunnuntaina 01.00 UTC.
+  // EU rule: summer time starts on the last Sunday of March at 01:00 UTC
+  // and ends on the last Sunday of October at 01:00 UTC.
   function lastSundayUTC(year, month) {
     var d = new Date(Date.UTC(year, month + 1, 0, 1, 0, 0));
     d.setUTCDate(d.getUTCDate() - d.getUTCDay());
@@ -65,9 +65,9 @@
   }
 
   /**
-   * Muotoilee ajan JPTimessa.
-   * Merkit: YYYY MMMM MM M DD D dddd HH H mm ss zz Z, ja [teksti] sellaisenaan.
-   * lang: "fi" (oletus) tai "en" viikonpäivien ja kuukausien nimille.
+   * Formats a time in AFS.
+   * Tokens: YYYY MMMM MM M DD D dddd HH H mm ss zz Z, and [text] as is.
+   * lang: "fi" (default) or "en" for the names of weekdays and months.
    */
   function format(d, pattern, lang) {
     var p = parts(d, lang);
@@ -87,7 +87,7 @@
           case "H": return String(p.hours);
           case "mm": return pad(p.minutes);
           case "ss": return pad(p.seconds);
-          case "zz": return "JPT";
+          case "zz": return "AFS";
           case "Z": return "+03:00";
         }
         return tok;
@@ -116,7 +116,7 @@
       date: format(ms, "D.M.YYYY"),
       timestamp: ms,
       offset: "+03:00",
-      abbreviation: "JPT",
+      abbreviation: "AFS",
       parts: parts(ms),
       finland: {
         offset: "+0" + fo + ":00",
@@ -128,7 +128,7 @@
     };
   }
 
-  /** Kutsuu callbackia joka sekunnin vaihteessa. Palauttaa funktion, joka pysäyttää kutsut. */
+  /** Calls the callback at the start of every second. Returns a function that stops the calls. */
   function watch(callback) {
     var timer = null, stopped = false;
     function loop() {
@@ -140,12 +140,12 @@
     return function stop() { stopped = true; clearTimeout(timer); };
   }
 
-  var JPTime = {
-    version: "1.1.0",
+  var AFS = {
+    version: "2.0.0",
     locales: LOCALES,
     offsetHours: OFFSET_HOURS,
     offset: "+03:00",
-    abbreviation: "JPT",
+    abbreviation: "AFS",
     now: now,
     parts: parts,
     format: format,
@@ -155,9 +155,9 @@
     watch: watch
   };
 
-  // <jp-time format="HH:mm"></jp-time>
+  // <afs-time format="HH:mm"></afs-time>
   if (typeof root.customElements !== "undefined" && typeof root.HTMLElement !== "undefined"
-      && !root.customElements.get("jp-time")) {
+      && !root.customElements.get("afs-time")) {
     var elements = new Set();
     var stopShared = null;
     var render = function (el) {
@@ -165,25 +165,25 @@
       if (!lang && el.closest) { var host = el.closest("[lang]"); lang = host ? host.getAttribute("lang") : null; }
       el.textContent = format(Date.now(), el.getAttribute("format") || "HH:mm:ss", lang);
     };
-    var JpTimeElement = function () { return Reflect.construct(root.HTMLElement, [], JpTimeElement); };
-    JpTimeElement.prototype = Object.create(root.HTMLElement.prototype);
-    JpTimeElement.prototype.constructor = JpTimeElement;
-    Object.setPrototypeOf(JpTimeElement, root.HTMLElement);
-    Object.defineProperty(JpTimeElement, "observedAttributes", { get: function () { return ["format", "locale"]; } });
-    JpTimeElement.prototype.connectedCallback = function () {
+    var AfsTimeElement = function () { return Reflect.construct(root.HTMLElement, [], AfsTimeElement); };
+    AfsTimeElement.prototype = Object.create(root.HTMLElement.prototype);
+    AfsTimeElement.prototype.constructor = AfsTimeElement;
+    Object.setPrototypeOf(AfsTimeElement, root.HTMLElement);
+    Object.defineProperty(AfsTimeElement, "observedAttributes", { get: function () { return ["format", "locale"]; } });
+    AfsTimeElement.prototype.connectedCallback = function () {
       if (!this.hasAttribute("role")) this.setAttribute("role", "timer");
       elements.add(this);
       render(this);
       if (!stopShared) stopShared = watch(function () { elements.forEach(render); });
     };
-    JpTimeElement.prototype.disconnectedCallback = function () {
+    AfsTimeElement.prototype.disconnectedCallback = function () {
       elements.delete(this);
       if (elements.size === 0 && stopShared) { stopShared(); stopShared = null; }
     };
-    JpTimeElement.prototype.attributeChangedCallback = function () { if (this.isConnected) render(this); };
-    root.customElements.define("jp-time", JpTimeElement);
+    AfsTimeElement.prototype.attributeChangedCallback = function () { if (this.isConnected) render(this); };
+    root.customElements.define("afs-time", AfsTimeElement);
   }
 
-  if (typeof module === "object" && module.exports) module.exports = JPTime;
-  else root.JPTime = JPTime;
+  if (typeof module === "object" && module.exports) module.exports = AFS;
+  else root.AFS = AFS;
 })(typeof window !== "undefined" ? window : globalThis);
