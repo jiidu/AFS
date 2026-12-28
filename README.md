@@ -1,64 +1,62 @@
-# JPTime
-https://jiidu.github.io/jptime/
+# AFS: Always Finnish Summertime
+https://jiidu.github.io/AFS/
 
-*Suomeksi · [In English](README.en.md)*
+*In English · [Suomeksi](README.fi.md)*
 
-Tekijä: JP Hakoluoto.
+**AFS** is short for **Always Finnish Summertime**: Finnish summer time all year round, with no clock changes.
 
-## Miksi JPTime?
+Made by [JP Hakoluoto](https://github.com/jiidu).
 
-Koska kellojen siirtely on turhaa.
+## Why AFS?
 
-Kellot siirretään kahdesti vuodessa. Se ei säästä mitään, mutta sotkee kaiken muun:
+Because changing the clocks is pointless.
 
-- **Ihmiset** nukkuvat huonosti vielä päiviä siirron jälkeen. Aamut tuntuvat väärältä, ja kalenterit, muistutukset ja kokousajat menevät helposti sekaisin.
-- **Koirat ja muut kotieläimet** eivät tiedä mitään kesäajasta. Niiden päivä rakentuu rutiinien varaan: milloin syödään, milloin ulkoillaan ja milloin nukutaan. Kun ihmisten kello hyppää tunnilla, ruoka-ajat ja nukkumaanmeno siirtyvät yhtäkkiä, eikä eläin ymmärrä miksi.
+The clocks change twice a year. It saves nothing, and it disrupts everything else:
 
-EU päätti jo vuonna 2019, että kellojen siirtelystä luovutaan. Kellot kuitenkin siirtyvät yhä, koska jäsenmaat eivät ole päässeet sopuun siitä, kumpi aika jää voimaan.
+- **People** sleep badly for days after the change. Mornings feel wrong, and calendars, reminders and meeting times easily get mixed up.
+- **Dogs and other pets** know nothing about daylight saving time. Their day runs on routines: when to eat, when to go out and when to sleep. When the humans' clock jumps by an hour, mealtimes and bedtime suddenly shift, and the animal has no idea why.
 
-JPTime ei jää odottamaan. Se valitsee kesäajan ja pysyy siinä:
+The EU decided back in 2019 to stop changing the clocks. The clocks still change, because the member states have not agreed on which time to keep.
 
-| | Suomen virallinen aika | JPTime |
+AFS does not wait. It chooses summer time and stays there:
+
+| | Official Finnish time | AFS |
 |---|---|---|
-| Kesällä | UTC+3 (EEST) | UTC+3 |
-| Talvella | UTC+2 (EET) | UTC+3, eli tunnin edellä |
+| Summer | UTC+3 (EEST) | UTC+3 |
+| Winter | UTC+2 (EET) | UTC+3, one hour ahead |
 
-## API: JPTime omalle sivulle
+## API: AFS on your own site
 
-`jptime.js` on pieni JavaScript-kirjasto ilman riippuvuuksia. Lisää se sivullesi skriptinä:
-
-```html
-<script src="https://<osoite>/jptime.js"></script>
-```
-
-### Valmis kello ilman omaa koodia
+`afs.js` is a small JavaScript library with no dependencies. Add it to your page as a script:
 
 ```html
-<p>JPTime nyt: <jp-time format="HH:mm"></jp-time></p>
-<jp-time format="dddd D. MMMM [klo] HH.mm.ss"></jp-time>
+<script src="https://jiidu.github.io/AFS/afs.js"></script>
 ```
 
-`<jp-time>` päivittyy itsestään kerran sekunnissa. Ilman `format`-määritettä muoto on `HH:mm:ss`. Viikonpäivät ja kuukaudet saa englanniksi määritteellä `locale="en"`. Ilman sitä kieli otetaan sivun `lang`-määritteestä.
+### Ready-made clock, no code needed
 
 ```html
-<jp-time locale="en" format="dddd, D MMMM [at] HH:mm"></jp-time>
+<p>AFS now: <afs-time format="HH:mm"></afs-time></p>
+<afs-time locale="en" format="dddd, D MMMM [at] HH:mm"></afs-time>
 ```
 
-### JavaScript-rajapinta
+`<afs-time>` updates itself once a second. Without a `format` attribute it uses `HH:mm:ss`. Use `locale="en"` for English day and month names. Without it, the language comes from the page's `lang` attribute, defaulting to Finnish.
 
-| Kutsu | Palauttaa |
+### JavaScript API
+
+| Call | Returns |
 |---|---|
-| `JPTime.now()` | Olion, jossa on `time`, `date`, `iso`, `timestamp`, `parts`, `finland`, `aheadOfFinlandHours` ja `nextFinnishClockChange` |
-| `JPTime.format(aika, muoto, kieli)` | Ajan muotoiltuna merkkijonona JPTimessa. `kieli` on `"fi"` (oletus) tai `"en"`. |
-| `JPTime.toISOString(aika)` | Esimerkiksi `"2026-11-07T00:30:05.007+03:00"` |
-| `JPTime.parts(aika, kieli)` | `{ year, month, day, hours, minutes, seconds, weekday, weekdayName, monthName }` |
-| `JPTime.finlandOffsetHours(aika)` | Suomen virallisen ajan poikkeaman UTC:stä tunteina: `2` tai `3` |
-| `JPTime.nextFinnishClockChange(aika)` | Seuraavan Suomen kellojen siirron `Date`-oliona |
-| `JPTime.watch(callback)` | Kutsuu `callback(JPTime.now())` joka sekunnin vaihteessa ja palauttaa pysäytysfunktion |
+| `AFS.now()` | An object with `time`, `date`, `iso`, `timestamp`, `parts`, `finland`, `aheadOfFinlandHours` and `nextFinnishClockChange` |
+| `AFS.format(time, pattern, locale)` | The time in AFS, formatted as a string. `locale` is `"fi"` (default) or `"en"`. |
+| `AFS.toISOString(time)` | For example `"2026-11-07T00:30:05.007+03:00"` |
+| `AFS.parts(time, locale)` | `{ year, month, day, hours, minutes, seconds, weekday, weekdayName, monthName }` |
+| `AFS.finlandOffsetHours(time)` | Official Finnish time's offset from UTC in hours: `2` or `3` |
+| `AFS.nextFinnishClockChange(time)` | The next Finnish clock change as a `Date` |
+| `AFS.watch(callback)` | Calls `callback(AFS.now())` at the start of every second and returns a function that stops it |
 
-`aika` on vapaaehtoinen. Se voi olla `Date`, millisekuntiaikaleima tai päivämäärämerkkijono, ja oletuksena käytetään nykyhetkeä.
+`time` is optional. It can be a `Date`, a millisecond timestamp or a date string, and defaults to now.
 
-Esimerkki `JPTime.now()`-kutsun paluuarvosta:
+Example return value of `AFS.now()`:
 
 ```json
 {
@@ -66,58 +64,58 @@ Esimerkki `JPTime.now()`-kutsun paluuarvosta:
   "date": "7.11.2026",
   "iso": "2026-11-07T00:30:05.007+03:00",
   "offset": "+03:00",
-  "abbreviation": "JPT",
+  "abbreviation": "AFS",
   "finland": { "offset": "+02:00", "abbreviation": "EET", "isSummerTime": false },
   "aheadOfFinlandHours": 1,
   "nextFinnishClockChange": "2027-03-28T01:00:00.000Z"
 }
 ```
 
-### Muotoilumerkit
+### Format tokens
 
-| Merkki | Esimerkki | | Merkki | Esimerkki |
+| Token | Example | | Token | Example |
 |---|---|---|---|---|
 | `YYYY` | 2026 | | `HH` / `H` | 09 / 9 |
-| `MMMM` | marraskuuta / November | | `mm` | 05 |
+| `MMMM` | November / marraskuuta | | `mm` | 05 |
 | `MM` / `M` | 03 / 3 | | `ss` | 07 |
-| `DD` / `D` | 07 / 7 | | `zz` | JPT |
-| `dddd` | lauantai / Saturday | | `Z` | +03:00 |
+| `DD` / `D` | 07 / 7 | | `zz` | AFS |
+| `dddd` | Saturday / lauantai | | `Z` | +03:00 |
 
-Hakasulkeissa oleva teksti tulostuu sellaisenaan, esimerkiksi `[klo]`.
+Text inside square brackets is printed as is, for example `[at]`. Weekday and month names (`dddd`, `MMMM`) follow the chosen locale.
 
-Kirjasto toimii myös Nodessa: `const JPTime = require("./jptime.js")`.
+The library also works in Node: `const AFS = require("./afs.js")`.
 
-> JPTime ei tarvitse palvelinta eikä HTTP-rajapintaa, koska `jptime.js` laskee ajan suoraan selaimessa käyttäjän kellosta.
+> AFS needs no server or HTTP API, because `afs.js` calculates the time directly in the browser from the user's clock.
 
-## JPTime omalle koneelle
+## AFS on your own computer
 
-Linuxissa, macOS:ssä ja WSL:ssä:
-
-```bash
-TZ="JPT-3" date
-```
-
-POSIX-muodossa etumerkki on käänteinen, joten `JPT-3` tarkoittaa UTC+3:a. Kesäaikasääntöä ei ole, joten kello ei siirry koskaan.
-
-tz-tietokannan lähdemuodossa:
-
-```
-Zone JPTime  3:00  -  JPT
-```
-
-Tiedoston voi kääntää ja ottaa käyttöön näin:
+On Linux, macOS and WSL:
 
 ```bash
-zic -d ~/zoneinfo jptime.zi
-TZ=~/zoneinfo/JPTime date
+TZ="AFS-3" date
 ```
 
-## Miten sivu laskee ajan
+POSIX reverses the sign, so `AFS-3` means UTC+3. There is no daylight saving rule, so the clock never changes.
 
-- JPTime on aina UTC + 3 tuntia.
-- Suomen virallinen aika lasketaan EU:n kesäaikasäännöllä. Kesäaika alkaa maaliskuun viimeisenä sunnuntaina klo 01.00 UTC ja päättyy lokakuun viimeisenä sunnuntaina klo 01.00 UTC.
-- Laskenta tehdään selaimessa. Sivu ei lähetä tietoja minnekään.
+In tz database source format:
 
-## Osallistu
+```
+Zone AFS  3:00  -  AFS
+```
 
-Ideat, koodi ja media ovat kaikki tervetulleita! Teen projektejani siinä toivossa, että niistä olisi iloa ja hyötyä muillekin, joten tule rohkeasti mukaan. Ohjeet ovat englanniksi tiedostossa [CONTRIBUTING.md](CONTRIBUTING.md).
+Compile and use it like this:
+
+```bash
+zic -d ~/zoneinfo afs.zi
+TZ=~/zoneinfo/AFS date
+```
+
+## How the page calculates time
+
+- AFS is always UTC + 3 hours.
+- Official Finnish time follows the EU summer time rule. Summer time starts on the last Sunday of March at 01:00 UTC and ends on the last Sunday of October at 01:00 UTC.
+- All calculation happens in the browser. The page sends no data anywhere.
+
+## Contributing
+
+Ideas, code and media are all welcome! I make my projects in the hope that others will enjoy them and find them useful too, so feel free to join in. See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.

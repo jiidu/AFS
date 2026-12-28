@@ -10,10 +10,10 @@ Small contributions matter too, and you don't need to be an expert. If you're un
 
 ## Getting started
 
-There is no build step: open `index.html` in a browser. The README is in Finnish (`README.md`) and in English (`README.en.md`), so update both.
+There is no build step: open `index.html` in a browser. The README and the page are in English and in Finnish (`README.md` and `README.fi.md`), so update both languages.
 
 Fork the repo, make your change in a branch created from `dev`, and open a pull request to `dev`. Describe what you changed and how you tested it.
 
 ## License of contributions
 
-JPTime is licensed under the [MIT License](LICENSE). By sending a contribution you agree that it is released under the same terms.
+AFS is licensed under the [MIT License](LICENSE). By sending a contribution you agree that it is released under the same terms.

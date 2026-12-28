@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="JPTime, tekijä JP Hakoluoto: ikuinen Suomen kesäaika, UTC+3 ilman kellojen siirtelyä.">
+<meta name="description" content="AFS, tekijä JP Hakoluoto: ikuinen Suomen kesäaika, UTC+3 ilman kellojen siirtelyä.">
 <meta name="author" content="JP Hakoluoto">
-<link rel="canonical" href="https://jiidu.github.io/jptime/">
-<title>JPTime – ikuinen Suomen kesäaika | JP Hakoluoto</title>
+<link rel="canonical" href="https://jiidu.github.io/AFS/">
+<title>AFS – ikuinen Suomen kesäaika | JP Hakoluoto</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=IBM+Plex+Mono:wght@400;500&display=swap">
 <style>
-/* Layout: kello kesätaivaalla, sen alla elävä järvimaisema (laituri, koivut, lehdet), sitten hiljaiset tiedot.
-   Valoisa teema on heinäkuun iltapäivä, tumma teema yötön yö. */
+/* Layout: the clock in a summer sky, below it a living lake view (jetty, birches, leaves), then the quiet details.
+   The light theme is an afternoon in July, the dark theme a nightless night. */
 :root {
   --bg: #eef3e6;
   --surface: #f8faf4;
@@ -95,7 +95,7 @@ code { font-family: var(--font-mono); }
   gap: 40px;
 }
 
-/* Taivas ja kello */
+/* Sky and clock */
 .hero {
   background: linear-gradient(var(--sky-top), var(--sky-mid));
   padding-top: env(safe-area-inset-top, 0px);
@@ -156,7 +156,7 @@ code { font-family: var(--font-mono); }
   margin-top: 6px;
 }
 
-/* Järvimaisema */
+/* Lake view */
 .scene {
   display: block;
   width: 100%;
@@ -164,7 +164,7 @@ code { font-family: var(--font-mono); }
   background: var(--sky-mid);
 }
 
-/* Tiedot */
+/* Details */
 main.wrap { padding-block: 8px 48px; }
 .status {
   display: flex; gap: 14px; align-items: flex-start;
@@ -207,13 +207,13 @@ main.wrap { padding-block: 8px 48px; }
 .why table { border-collapse: collapse; min-width: 100%; font-variant-numeric: tabular-nums; }
 .why th, .why td { text-align: left; padding: 10px 16px 10px 0; border-bottom: 1px solid var(--line); vertical-align: top; }
 .why th { font-family: var(--font-mono); font-size: 0.72rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); font-weight: 500; }
-.why td.jpt { color: var(--accent); font-weight: 600; }
+.why td.afs { color: var(--accent); font-weight: 600; }
 
 details { border-top: 1px solid var(--line); padding-top: 14px; }
 summary { cursor: pointer; font-weight: 600; width: fit-content; }
 summary:focus-visible, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
-.defs { display: grid; gap: 18px; margin-top: 14px; }
-.def { display: grid; gap: 6px; min-width: 0; }
+.defs { display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; margin-top: 14px; }
+.def { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; min-width: 0; }
 .def p { margin: 0; color: var(--muted); font-size: 0.92rem; max-width: 62ch; }
 .def p code { color: var(--fg); }
 .code { display: flex; gap: 8px; align-items: stretch; }
@@ -237,7 +237,7 @@ summary:focus-visible, button:focus-visible { outline: 2px solid var(--accent); 
   display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: baseline;
   background: var(--surface); border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px;
 }
-.demo jp-time { font-weight: 600; font-variant-numeric: tabular-nums; }
+.demo afs-time { font-weight: 600; font-variant-numeric: tabular-nums; }
 
 @media (max-width: 520px) {
   .compare { grid-template-columns: 1fr; }
@@ -246,14 +246,14 @@ summary:focus-visible, button:focus-visible { outline: 2px solid var(--accent); 
   .code button { align-self: flex-end; }
 }
 </style>
-<script src="jptime.js"></script>
+<script src="afs.js"></script>
 </head>
 <body>
 <header class="hero">
   <div class="wrap">
-    <section class="clock" data-i18n-aria="clockLabel" aria-label="JPTime-kello">
+    <section class="clock" data-i18n-aria="clockLabel" aria-label="AFS-kello">
       <div class="topbar">
-        <div class="eyebrow"><b>JPTime</b><span>JPT · UTC+03:00</span><span data-i18n="tagline">Ikuinen Suomen kesäaika</span></div>
+        <div class="eyebrow"><b>AFS</b><span lang="en">Always Finnish Summertime</span><span>UTC+03:00</span><span data-i18n="tagline">Ikuinen Suomen kesäaika</span></div>
         <div class="lang" role="group" aria-label="Kieli / Language">
           <button type="button" id="lang-fi" data-lang="fi" lang="fi" aria-pressed="true">FI</button>
           <button type="button" id="lang-en" data-lang="en" lang="en" aria-pressed="false">EN</button>
@@ -284,7 +284,7 @@ summary:focus-visible, button:focus-visible { outline: 2px solid var(--accent); 
       <span class="sub" id="fisub">&nbsp;</span>
     </div>
     <div>
-      <span class="label" data-i18n="diffLabel">Ero JPTimeen</span>
+      <span class="label" data-i18n="diffLabel">Ero AFS-aikaan</span>
       <span class="val" id="diff">–</span>
       <span class="sub" id="diffsub">&nbsp;</span>
     </div>
@@ -296,7 +296,7 @@ summary:focus-visible, button:focus-visible { outline: 2px solid var(--accent); 
   </section>
 
   <section class="why" id="why" data-i18n="why">
-    <h2>Miksi JPTime?</h2>
+    <h2>Miksi AFS?</h2>
     <p class="lead">Koska kellojen siirtely on turhaa.</p>
     <p>Kellot siirretään kahdesti vuodessa. Se ei säästä mitään, mutta sotkee kaiken muun:</p>
     <ul>
@@ -304,97 +304,101 @@ summary:focus-visible, button:focus-visible { outline: 2px solid var(--accent); 
       <li><span><strong>Koirat ja muut kotieläimet</strong> eivät tiedä mitään kesäajasta. Niiden päivä rakentuu rutiinien varaan: milloin syödään, milloin ulkoillaan ja milloin nukutaan. Kun ihmisten kello hyppää tunnilla, ruoka-ajat ja nukkumaanmeno siirtyvät yhtäkkiä, eikä eläin ymmärrä miksi.</span></li>
     </ul>
     <p>EU päätti jo vuonna 2019, että kellojen siirtelystä luovutaan. Kellot kuitenkin siirtyvät yhä, koska jäsenmaat eivät ole päässeet sopuun siitä, kumpi aika jää voimaan.</p>
-    <p>JPTime ei jää odottamaan. Se valitsee kesäajan ja pysyy siinä:</p>
+    <p>AFS ei jää odottamaan. Se valitsee kesäajan ja pysyy siinä:</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th></th><th>Suomen virallinen aika</th><th>JPTime</th></tr></thead>
+        <thead><tr><th></th><th>Suomen virallinen aika</th><th>AFS</th></tr></thead>
         <tbody>
-          <tr><td>Kesällä</td><td>UTC+3 (EEST)</td><td class="jpt">UTC+3</td></tr>
-          <tr><td>Talvella</td><td>UTC+2 (EET)</td><td class="jpt">UTC+3, eli tunnin edellä</td></tr>
+          <tr><td>Kesällä</td><td>UTC+3 (EEST)</td><td class="afs">UTC+3</td></tr>
+          <tr><td>Talvella</td><td>UTC+2 (EET)</td><td class="afs">UTC+3, eli tunnin edellä</td></tr>
         </tbody>
       </table>
     </div>
   </section>
 
   <details open>
-    <summary data-i18n="apiSummary">JPTime omalle sivulle</summary>
+    <summary data-i18n="apiSummary">AFS omalle sivulle</summary>
     <div class="defs">
       <div class="def">
         <span class="label" data-i18n="step1">1. Lisää skripti</span>
-        <div class="code"><pre id="c1">&lt;script src="jptime.js"&gt;&lt;/script&gt;</pre><button type="button" data-target="c1" data-i18n="copy">Kopioi</button></div>
+        <div class="code"><pre id="c1">&lt;script src="afs.js"&gt;&lt;/script&gt;</pre><button type="button" data-target="c1" data-i18n="copy">Kopioi</button></div>
       </div>
       <div class="def">
         <span class="label" data-i18n="step2a">2a. Valmis kello ilman omaa koodia</span>
-        <div class="code"><pre id="c2">&lt;jp-time format="HH:mm"&gt;&lt;/jp-time&gt;</pre><button type="button" data-target="c2" data-i18n="copy">Kopioi</button></div>
+        <div class="code"><pre id="c2">&lt;afs-time format="HH:mm"&gt;&lt;/afs-time&gt;</pre><button type="button" data-target="c2" data-i18n="copy">Kopioi</button></div>
         <div class="demo" data-i18n-aria="examples" aria-label="Esimerkkejä">
-          <jp-time format="HH:mm"></jp-time>
-          <jp-time format="dddd D. MMMM [klo] HH.mm.ss" data-fmt-fi="dddd D. MMMM [klo] HH.mm.ss" data-fmt-en="dddd, D MMMM [at] HH:mm:ss"></jp-time>
-          <jp-time format="YYYY-MM-DD HH:mm zz"></jp-time>
+          <afs-time format="HH:mm"></afs-time>
+          <afs-time format="dddd D. MMMM [klo] HH.mm.ss" data-fmt-fi="dddd D. MMMM [klo] HH.mm.ss" data-fmt-en="dddd, D MMMM [at] HH:mm:ss"></afs-time>
+          <afs-time format="YYYY-MM-DD HH:mm zz"></afs-time>
         </div>
         <p data-i18n="tokensHelp">Muotoilumerkit: <code>YYYY MMMM MM M DD D dddd HH H mm ss zz Z</code>. Hakasulkeissa oleva teksti, kuten <code>[klo]</code>, tulostuu sellaisenaan.</p>
       </div>
       <div class="def">
         <span class="label" data-i18n="step2b">2b. JavaScript-rajapinta</span>
-        <div class="code"><pre id="c3">JPTime.now()            // { time, date, iso, finland, aheadOfFinlandHours, … }
-JPTime.format(new Date(), "HH.mm")
-JPTime.toISOString()    // "2026-11-07T00:30:05.000+03:00"
-const stop = JPTime.watch(t =&gt; console.log(t.time))</pre><button type="button" data-target="c3" data-i18n="copy">Kopioi</button></div>
+        <div class="code"><pre id="c3">AFS.now()            // { time, date, iso, finland, aheadOfFinlandHours, … }
+AFS.format(new Date(), "HH.mm")
+AFS.toISOString()    // "2026-11-07T00:30:05.000+03:00"
+const stop = AFS.watch(t =&gt; console.log(t.time))</pre><button type="button" data-target="c3" data-i18n="copy">Kopioi</button></div>
       </div>
       <div class="def">
         <span class="label" data-i18n="cli">Komentorivi (Linux, macOS, WSL)</span>
-        <div class="code"><pre id="c4">TZ="JPT-3" date</pre><button type="button" data-target="c4" data-i18n="copy">Kopioi</button></div>
-        <p data-i18n="cliHelp">POSIX-muodossa etumerkki on käänteinen, joten <code>JPT-3</code> tarkoittaa UTC+3:a. Kesäaikasääntöä ei ole, joten kello ei siirry koskaan.</p>
+        <div class="code"><pre id="c4">TZ="AFS-3" date</pre><button type="button" data-target="c4" data-i18n="copy">Kopioi</button></div>
+        <p data-i18n="cliHelp">POSIX-muodossa etumerkki on käänteinen, joten <code>AFS-3</code> tarkoittaa UTC+3:a. Kesäaikasääntöä ei ole, joten kello ei siirry koskaan.</p>
       </div>
     </div>
   </details>
 </main>
 
 <script>
-/* Kello ja tiedot */
+/* Clock and details */
 (function () {
   const el = id => document.getElementById(id);
   const pad = n => String(n).padStart(2, "0");
 
   if (location.protocol.startsWith("http")) {
-    el("c1").textContent = '<script src="' + new URL("jptime.js", location.href).href + '"><\/script>';
+    el("c1").textContent = '<script src="' + new URL("afs.js", location.href).href + '"><\/script>';
   }
 
   const T = {
     fi: {
-      clockLabel: "JPTime-kello",
+      title: "AFS – ikuinen Suomen kesäaika | JP Hakoluoto",
+      description: "AFS, tekijä JP Hakoluoto: ikuinen Suomen kesäaika, UTC+3 ilman kellojen siirtelyä.",
+      clockLabel: "AFS-kello",
       tagline: "Ikuinen Suomen kesäaika",
       sceneLabel: "Kesäinen järvimaisema: puulaituri, tuulessa heiluvat koivut, lentäviä lehtiä ja kimmeltävä järvi.",
       compareLabel: "Vertailu",
       fiLabel: "Suomen virallinen aika",
-      diffLabel: "Ero JPTimeen",
+      diffLabel: "Ero AFS-aikaan",
       utcSub: "Koordinoitu yleisaika",
-      why: null, // suomenkielinen teksti on suoraan HTML:ssä
-      apiSummary: "JPTime omalle sivulle",
+      why: null, // the Finnish text is directly in the HTML
+      apiSummary: "AFS omalle sivulle",
       step1: "1. Lisää skripti",
       step2a: "2a. Valmis kello ilman omaa koodia",
       step2b: "2b. JavaScript-rajapinta",
       examples: "Esimerkkejä",
       tokensHelp: 'Muotoilumerkit: <code>YYYY MMMM MM M DD D dddd HH H mm ss zz Z</code>. Hakasulkeissa oleva teksti, kuten <code>[klo]</code>, tulostuu sellaisenaan. Englanninkieliset nimet saat määritteellä <code>locale="en"</code>.',
       cli: "Komentorivi (Linux, macOS, WSL)",
-      cliHelp: "POSIX-muodossa etumerkki on käänteinen, joten <code>JPT-3</code> tarkoittaa UTC+3:a. Kesäaikasääntöä ei ole, joten kello ei siirry koskaan.",
+      cliHelp: "POSIX-muodossa etumerkki on käänteinen, joten <code>AFS-3</code> tarkoittaa UTC+3:a. Kesäaikasääntöä ei ole, joten kello ei siirry koskaan.",
       copy: "Kopioi", copied: "Kopioitu",
       dateFmt: "dddd D. MMMM YYYY",
       summer: "EEST, kesäaika", winter: "EET, talviaika",
-      same: "Kellot ovat samassa ajassa", ahead: "JPTime on edellä",
+      same: "Kellot ovat samassa ajassa", ahead: "AFS on edellä",
       changeDate: d => d.getUTCDate() + "." + (d.getUTCMonth() + 1) + "." + d.getUTCFullYear(),
-      statusSummer: day => "<strong>Nyt on kesäaika, joten JPTime ja Suomen aika ovat samat.</strong> Suomi siirtyy talviaikaan " + day + ". JPTime ei siirry, vaan on sen jälkeen tunnin edellä.",
-      statusWinter: day => "<strong>Suomessa on talviaika, joten JPTime on tunnin edellä.</strong> Kellot ovat taas samassa ajassa " + day + " alkaen, kun Suomi siirtyy kesäaikaan."
+      statusSummer: day => "<strong>Nyt on kesäaika, joten AFS ja Suomen aika ovat samat.</strong> Suomi siirtyy talviaikaan " + day + ". AFS ei siirry, vaan on sen jälkeen tunnin edellä.",
+      statusWinter: day => "<strong>Suomessa on talviaika, joten AFS on tunnin edellä.</strong> Kellot ovat taas samassa ajassa " + day + " alkaen, kun Suomi siirtyy kesäaikaan."
     },
     en: {
-      clockLabel: "JPTime clock",
-      tagline: "Permanent Finnish summer time",
+      title: "AFS – Always Finnish Summertime | JP Hakoluoto",
+      description: "AFS by JP Hakoluoto: permanent Finnish summer time, UTC+3 with no clock changes.",
+      clockLabel: "AFS clock",
+      tagline: "No clock changes",
       sceneLabel: "A Finnish summer lake: a wooden jetty, birches swaying in the wind, drifting leaves and a glittering lake.",
       compareLabel: "Comparison",
       fiLabel: "Official Finnish time",
       diffLabel: "Difference",
       utcSub: "Coordinated Universal Time",
       why: `
-    <h2>Why JPTime?</h2>
+    <h2>Why AFS?</h2>
     <p class="lead">Because changing the clocks is pointless.</p>
     <p>The clocks change twice a year. It saves nothing, and it disrupts everything else:</p>
     <ul>
@@ -402,31 +406,31 @@ const stop = JPTime.watch(t =&gt; console.log(t.time))</pre><button type="button
       <li><span><strong>Dogs and other pets</strong> know nothing about daylight saving time. Their day runs on routines: when to eat, when to go out and when to sleep. When the humans' clock jumps by an hour, mealtimes and bedtime suddenly shift, and the animal has no idea why.</span></li>
     </ul>
     <p>The EU decided back in 2019 to stop changing the clocks. The clocks still change, because the member states have not agreed on which time to keep.</p>
-    <p>JPTime does not wait. It chooses summer time and stays there:</p>
+    <p>AFS does not wait. It chooses summer time and stays there:</p>
     <div class="table-wrap">
       <table>
-        <thead><tr><th></th><th>Official Finnish time</th><th>JPTime</th></tr></thead>
+        <thead><tr><th></th><th>Official Finnish time</th><th>AFS</th></tr></thead>
         <tbody>
-          <tr><td>Summer</td><td>UTC+3 (EEST)</td><td class="jpt">UTC+3</td></tr>
-          <tr><td>Winter</td><td>UTC+2 (EET)</td><td class="jpt">UTC+3, one hour ahead</td></tr>
+          <tr><td>Summer</td><td>UTC+3 (EEST)</td><td class="afs">UTC+3</td></tr>
+          <tr><td>Winter</td><td>UTC+2 (EET)</td><td class="afs">UTC+3, one hour ahead</td></tr>
         </tbody>
       </table>
     </div>`,
-      apiSummary: "JPTime on your own site",
+      apiSummary: "AFS on your own site",
       step1: "1. Add the script",
       step2a: "2a. Ready-made clock, no code needed",
       step2b: "2b. JavaScript API",
       examples: "Examples",
       tokensHelp: 'Format tokens: <code>YYYY MMMM MM M DD D dddd HH H mm ss zz Z</code>. Text in square brackets, such as <code>[at]</code>, is printed as is. Add <code>locale="en"</code> for English day and month names.',
       cli: "Command line (Linux, macOS, WSL)",
-      cliHelp: "POSIX reverses the sign, so <code>JPT-3</code> means UTC+3. There is no daylight saving rule, so the clock never changes.",
+      cliHelp: "POSIX reverses the sign, so <code>AFS-3</code> means UTC+3. There is no daylight saving rule, so the clock never changes.",
       copy: "Copy", copied: "Copied",
       dateFmt: "dddd, D MMMM YYYY",
       summer: "EEST, summer time", winter: "EET, winter time",
-      same: "Both clocks agree", ahead: "JPTime is ahead",
-      changeDate: d => d.getUTCDate() + " " + JPTime.locales.en.months[d.getUTCMonth()] + " " + d.getUTCFullYear(),
-      statusSummer: day => "<strong>It is summer time, so JPTime and Finnish time are the same.</strong> Finland switches to winter time on " + day + ". JPTime does not, so from then on it is one hour ahead.",
-      statusWinter: day => "<strong>Finland is on winter time, so JPTime is one hour ahead.</strong> The clocks agree again from " + day + ", when Finland switches to summer time."
+      same: "Both clocks agree", ahead: "AFS is ahead",
+      changeDate: d => d.getUTCDate() + " " + AFS.locales.en.months[d.getUTCMonth()] + " " + d.getUTCFullYear(),
+      statusSummer: day => "<strong>It is summer time, so AFS and Finnish time are the same.</strong> Finland switches to winter time on " + day + ". AFS does not, so from then on it is one hour ahead.",
+      statusWinter: day => "<strong>Finland is on winter time, so AFS is one hour ahead.</strong> The clocks agree again from " + day + ", when Finland switches to summer time."
     }
   };
 
@@ -435,7 +439,7 @@ const stop = JPTime.watch(t =&gt; console.log(t.time))</pre><button type="button
   try {
     const fromHash = location.hash.slice(1);
     let saved = null;
-    try { saved = localStorage.getItem("jptime-lang"); } catch (e) {}
+    try { saved = localStorage.getItem("afs-lang"); } catch (e) {}
     lang = T[fromHash] ? fromHash : T[saved] ? saved : (navigator.language || "fi").toLowerCase().startsWith("fi") ? "fi" : "en";
   } catch (e) { lang = "fi"; }
 
@@ -443,17 +447,19 @@ const stop = JPTime.watch(t =&gt; console.log(t.time))</pre><button type="button
     lang = next;
     const L = T[lang];
     document.documentElement.lang = lang;
+    document.title = L.title;
+    document.querySelector('meta[name="description"]').content = L.description;
     document.querySelectorAll("[data-i18n]").forEach(n => { n.innerHTML = L[n.dataset.i18n]; });
     document.querySelectorAll("[data-i18n-aria]").forEach(n => n.setAttribute("aria-label", L[n.dataset.i18nAria]));
-    document.querySelectorAll("jp-time[data-fmt-" + lang + "]").forEach(n => n.setAttribute("format", n.getAttribute("data-fmt-" + lang)));
+    document.querySelectorAll("afs-time[data-fmt-" + lang + "]").forEach(n => n.setAttribute("format", n.getAttribute("data-fmt-" + lang)));
     document.querySelectorAll(".lang button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
     lastStatusKey = "";
-    render(JPTime.now());
+    render(AFS.now());
   }
 
   document.querySelectorAll(".lang button").forEach(b => b.addEventListener("click", () => {
     applyLang(b.dataset.lang);
-    try { localStorage.setItem("jptime-lang", lang); } catch (e) {}
+    try { localStorage.setItem("afs-lang", lang); } catch (e) {}
     try { history.replaceState(null, "", "#" + lang); } catch (e) {}
   }));
   window.addEventListener("hashchange", () => { const h = location.hash.slice(1); if (T[h] && h !== lang) applyLang(h); });
@@ -463,10 +469,10 @@ const stop = JPTime.watch(t =&gt; console.log(t.time))</pre><button type="button
     const L = T[lang];
     const p = t.parts;
     el("time").innerHTML = pad(p.hours) + ":" + pad(p.minutes) + '<span class="sec">:' + pad(p.seconds) + "</span>";
-    el("date").textContent = JPTime.format(t.timestamp, L.dateFmt, lang);
+    el("date").textContent = AFS.format(t.timestamp, L.dateFmt, lang);
     el("dayfill").style.width = ((p.hours * 3600 + p.minutes * 60 + p.seconds) / 864).toFixed(2) + "%";
 
-    const fo = JPTime.finlandOffsetHours(t.timestamp);
+    const fo = AFS.finlandOffsetHours(t.timestamp);
     const f = new Date(t.timestamp + fo * 3600000);
     el("fi").textContent = pad(f.getUTCHours()) + ":" + pad(f.getUTCMinutes());
     el("fisub").textContent = (t.finland.isSummerTime ? L.summer : L.winter) + " · UTC" + t.finland.offset;
@@ -489,7 +495,7 @@ const stop = JPTime.watch(t =&gt; console.log(t.time))</pre><button type="button
   }
 
   applyLang(lang);
-  JPTime.watch(render);
+  AFS.watch(render);
 
   document.querySelectorAll(".code button").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -506,7 +512,7 @@ const stop = JPTime.watch(t =&gt; console.log(t.time))</pre><button type="button
   });
 })();
 
-/* Järvimaisema: laituri, koivut, lehdet ja järvi */
+/* Lake view: jetty, birches, leaves and the lake */
 (function () {
   const canvas = document.getElementById("scene");
   const ctx = canvas.getContext("2d");
@@ -566,7 +572,7 @@ const stop = JPTime.watch(t =&gt; console.log(t.time))</pre><button type="button
     const island = heightmap(R, ix0, ix1, x => {
       const u = (x - ix0) / (ix1 - ix0); return Math.max(0, Math.sin(u * Math.PI)) * 7 * s;
     }, Math.round((ix1 - ix0) / 5), 10, 30);
-    // pidä saaren kuuset saaren päällä
+    // keep the spruces of the island on the island
     for (let i = 0; i < island.arr.length; i++) {
       const u = (i * 2) / (ix1 - ix0);
       island.arr[i] *= Math.min(1, Math.sin(Math.max(0, Math.min(1, u)) * Math.PI) * 2.2);
@@ -657,7 +663,7 @@ const stop = JPTime.watch(t =&gt; console.log(t.time))</pre><button type="button
     const ys = [];
     for (let i = 0; i <= d.n; i++) ys.push(d.farY + span * (Math.pow(d.r, i) - rn) / (1 - rn));
 
-    // tolpat, heijastukset ja renkaat
+    // posts, reflections and ripples
     const posts = [];
     [d.n, Math.round(d.n * 0.55), Math.round(d.n * 0.3)].forEach(i => {
       const y = ys[i], e = at(y), k = e.hw / d.nearHw;
@@ -683,8 +689,8 @@ const stop = JPTime.watch(t =&gt; console.log(t.time))</pre><button type="button
 
     const nearE = at(d.nearY), farE = at(d.farY);
 
-    // tikkaat laiturin päässä: vain kaiteet näkyvät kannen yläpuolella,
-    // veteen menevä osa jää laiturin taakse
+    // ladder at the end of the jetty: only the rails show above the deck,
+    // the part in the water is hidden behind the jetty
     const lx = farE.cx + farE.hw * 0.35, lw = farE.hw * 0.4, top = d.farY - farE.hw * 0.45;
     ctx.strokeStyle = C.bark;
     ctx.lineWidth = Math.max(1, s * 0.9);
@@ -695,7 +701,7 @@ const stop = JPTime.watch(t =&gt; console.log(t.time))</pre><button type="button
     });
     ctx.stroke();
 
-    // reunalaudat
+    // edge boards
     const thN = d.nearHw * 0.13, thF = d.farHw * 0.13;
     ctx.fillStyle = C["wood-dark"];
     ctx.beginPath();
@@ -707,7 +713,7 @@ const stop = JPTime.watch(t =&gt; console.log(t.time))</pre><button type="button
     ctx.lineTo(farE.cx + farE.hw, d.farY + thF); ctx.lineTo(farE.cx - farE.hw, d.farY + thF);
     ctx.fill();
 
-    // kansi
+    // deck
     const deck = ctx.createLinearGradient(0, d.farY, 0, d.nearY);
     deck.addColorStop(0, rgba(C.wood, 0.9));
     deck.addColorStop(1, C.wood);
@@ -776,14 +782,14 @@ const stop = JPTime.watch(t =&gt; console.log(t.time))</pre><button type="button
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     const wind = 0.6 + 0.4 * Math.sin(time * 0.23) + 0.25 * Math.sin(time * 0.71 + 1);
 
-    // taivas
+    // sky
     const sky = ctx.createLinearGradient(0, 0, 0, hz);
     sky.addColorStop(0, C["sky-mid"]);
     sky.addColorStop(1, C.horizon);
     ctx.fillStyle = sky;
     ctx.fillRect(0, 0, W, hz + 1);
 
-    // aurinko
+    // sun
     const sun = L.sun;
     const glow = ctx.createRadialGradient(sun.x, sun.y, 0, sun.x, sun.y, sun.r * (C.night ? 9 : 6));
     glow.addColorStop(0, rgba(C.sun, C.night ? 0.75 : 0.6));
@@ -793,10 +799,10 @@ const stop = JPTime.watch(t =&gt; console.log(t.time))</pre><button type="button
     ctx.fillStyle = C.sun;
     ctx.beginPath(); ctx.arc(sun.x, sun.y, sun.r, 0, TAU); ctx.fill();
 
-    // vastaranta
+    // far shore
     drawHeightmap(L.forest, hz + 1, C.far, false, 1);
 
-    // järvi
+    // lake
     const water = ctx.createLinearGradient(0, hz, 0, H);
     water.addColorStop(0, C["water-far"]);
     water.addColorStop(1, C["water-near"]);
@@ -804,11 +810,11 @@ const stop = JPTime.watch(t =&gt; console.log(t.time))</pre><button type="button
     ctx.fillRect(0, hz, W, H - hz);
     drawHeightmap(L.forest, hz, C.far, true, 0.32);
 
-    // saari
+    // island
     drawHeightmap(L.island, L.iy + 1, C.island, false, 1);
     drawHeightmap(L.island, L.iy, C.island, true, 0.3);
 
-    // kimallus
+    // glitter
     ctx.lineWidth = Math.max(1, s * 0.8);
     ctx.lineCap = "round";
     const glint = (g, a, drift) => {
@@ -823,7 +829,7 @@ const stop = JPTime.watch(t =&gt; console.log(t.time))</pre><button type="button
 
     drawDock(time);
 
-    // rantaniityt
+    // shore meadows
     ctx.fillStyle = C.grass;
     ctx.beginPath();
     ctx.moveTo(0, H); ctx.lineTo(0, leftY(0));
@@ -845,7 +851,7 @@ const stop = JPTime.watch(t =&gt; console.log(t.time))</pre><button type="button
       ctx.fill();
     });
 
-    // heinät
+    // grass
     ctx.lineWidth = Math.max(1, s * 0.9);
     [C["grass-dark"], C["leaf-2"]].forEach((col, ci) => {
       ctx.strokeStyle = col;
@@ -858,7 +864,7 @@ const stop = JPTime.watch(t =&gt; console.log(t.time))</pre><button type="button
       ctx.stroke();
     });
 
-    // lentävät lehdet
+    // flying leaves
     L.flyers.forEach(f => {
       if (dt) {
         f.x += (14 + wind * 34) * f.sp * s * dt;
@@ -880,7 +886,7 @@ const stop = JPTime.watch(t =&gt; console.log(t.time))</pre><button type="button
       ctx.restore();
     });
 
-    // sulautus sivun taustaan
+    // blend into the page background
     const fade = ctx.createLinearGradient(0, H * 0.84, 0, H);
     fade.addColorStop(0, rgba(C.bg, 0));
     fade.addColorStop(1, C.bg);
