@@ -112,3 +112,7 @@ TZ=~/zoneinfo/JPTime date
 - JPTime is always UTC + 3 hours.
 - Official Finnish time follows the EU summer time rule. Summer time starts on the last Sunday of March at 01:00 UTC and ends on the last Sunday of October at 01:00 UTC.
 - All calculation happens in the browser. The page sends no data anywhere.
+
+## Contributing
+
+Ideas, code and media are all welcome! I make my projects in the hope that others will enjoy them and find them useful too, so feel free to join in. See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.

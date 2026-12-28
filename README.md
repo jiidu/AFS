@@ -117,3 +117,7 @@ TZ=~/zoneinfo/JPTime date
 - JPTime on aina UTC + 3 tuntia.
 - Suomen virallinen aika lasketaan EU:n kesäaikasäännöllä. Kesäaika alkaa maaliskuun viimeisenä sunnuntaina klo 01.00 UTC ja päättyy lokakuun viimeisenä sunnuntaina klo 01.00 UTC.
 - Laskenta tehdään selaimessa. Sivu ei lähetä tietoja minnekään.
+
+## Osallistu
+
+Ideat, koodi ja media ovat kaikki tervetulleita! Teen projektejani siinä toivossa, että niistä olisi iloa ja hyötyä muillekin, joten tule rohkeasti mukaan. Ohjeet ovat englanniksi tiedostossa [CONTRIBUTING.md](CONTRIBUTING.md).
