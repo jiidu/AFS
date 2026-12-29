@@ -5,6 +5,8 @@ https://jiidu.github.io/AFS/
 
 **AFS** is short for **Always Finnish Summertime**: Finnish summer time all year round, with no clock changes.
 
+![The AFS clock above a summery lake with birches and a jetty](docs/screenshot.webp)
+
 Made by [JP Hakoluoto](https://github.com/jiidu).
 
 ## Why AFS?
