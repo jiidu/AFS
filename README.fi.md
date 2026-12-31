@@ -1,5 +1,5 @@
 # AFS: Always Finnish Summertime
-https://jiidu.github.io/AFS/
+https://jiidu.github.io/afs/
 
 *[In English](README.md) · Suomeksi*
 
@@ -32,7 +32,7 @@ AFS ei jää odottamaan. Se valitsee kesäajan ja pysyy siinä:
 `afs.js` on pieni JavaScript-kirjasto ilman riippuvuuksia. Lisää se sivullesi skriptinä:
 
 ```html
-<script src="https://jiidu.github.io/AFS/afs.js"></script>
+<script src="https://jiidu.github.io/afs/afs.js"></script>
 ```
 
 ### Valmis kello ilman omaa koodia

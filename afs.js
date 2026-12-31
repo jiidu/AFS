@@ -1,6 +1,6 @@
 /*!
  * AFS 2.0.0: Always Finnish Summertime (UTC+3, the clocks never change).
- * Usage: <script src="https://jiidu.github.io/AFS/afs.js"></script>
+ * Usage: <script src="https://jiidu.github.io/afs/afs.js"></script>
  * Provides the global AFS object and the <afs-time> element.
  */
 (function (root) {

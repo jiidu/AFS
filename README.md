@@ -1,5 +1,5 @@
 # AFS: Always Finnish Summertime
-https://jiidu.github.io/AFS/
+https://jiidu.github.io/afs/
 
 *In English · [Suomeksi](README.fi.md)*
 
@@ -32,7 +32,7 @@ AFS does not wait. It chooses summer time and stays there:
 `afs.js` is a small JavaScript library with no dependencies. Add it to your page as a script:
 
 ```html
-<script src="https://jiidu.github.io/AFS/afs.js"></script>
+<script src="https://jiidu.github.io/afs/afs.js"></script>
 ```
 
 ### Ready-made clock, no code needed
