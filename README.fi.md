@@ -7,8 +7,6 @@ https://jiidu.github.io/afs/
 
 ![AFS-kello kesäisen järvimaiseman yllä](docs/screenshot.fi.webp)
 
-Tekijä: [JP Hakoluoto](https://github.com/jiidu).
-
 ## Miksi AFS?
 
 Koska kellojen siirtely on turhaa.
@@ -125,3 +123,7 @@ TZ=~/zoneinfo/AFS date
 ## Osallistu
 
 Ideat, koodi ja media ovat kaikki tervetulleita! Teen projektejani siinä toivossa, että niistä olisi iloa ja hyötyä muillekin, joten tule rohkeasti mukaan. Ohjeet ovat englanniksi tiedostossa [CONTRIBUTING.md](CONTRIBUTING.md).
+
+## Lisenssi
+
+[MIT](LICENSE) © 2026 [JP Hakoluoto](https://github.com/jiidu)
