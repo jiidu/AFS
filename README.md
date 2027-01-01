@@ -7,8 +7,6 @@ https://jiidu.github.io/afs/
 
 ![The AFS clock above a summery lake with birches and a jetty](docs/screenshot.webp)
 
-Made by [JP Hakoluoto](https://github.com/jiidu).
-
 ## Why AFS?
 
 Because changing the clocks is pointless.
@@ -121,3 +119,7 @@ TZ=~/zoneinfo/AFS date
 ## Contributing
 
 Ideas, code and media are all welcome! I make my projects in the hope that others will enjoy them and find them useful too, so feel free to join in. See [CONTRIBUTING.md](CONTRIBUTING.md) to get started.
+
+## License
+
+[MIT](LICENSE) © 2026 [JP Hakoluoto](https://github.com/jiidu)
